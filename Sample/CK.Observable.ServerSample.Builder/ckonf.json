@@ -34,7 +34,7 @@
       "PartyClient": {
         "ObservableDomainNgSample": {
           "Types": [ "CK.Observable.ServerSample.App.ISliderCommand, CK.Observable.ServerSample.App", "CK.Observable.ServerSample.App.IMultiEventCommand, CK.Observable.ServerSample.App" ],
-          "NgApp": { "RequestPath": "/", "DevServerPort": 4600 },
+          "TypeScript": true, "NgApp": { "RequestPath": "/", "DevServerPort": 4600 },
           "Hosting": true
         }
       }
