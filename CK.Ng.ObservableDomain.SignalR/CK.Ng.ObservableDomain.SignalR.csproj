@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CK.Ng.Cris.AspNet" Version="3.0.0-0.uc.4.ci.234" />
+    <PackageReference Include="CK.Ng.Cris.AspNet" Version="3.0.0-0.uc.4.ci.235" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\CK.Observable.SignalRWatcher\CK.Observable.SignalRWatcher.csproj" />
