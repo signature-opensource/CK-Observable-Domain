@@ -21,6 +21,7 @@ The types of the packages of the App project (discovered from its folder).
 | CK.AppIdentity.PartyClient | PartyClient |
 | CK.TS.Angular | NgApp |
 | CK.TS.AspNet.Clients | Hosting, StaticFiles |
+| CK.TypeScript | TypeScript |
 
 ## The party '$ServerSample'
 
@@ -38,16 +39,14 @@ Package: `CK.AppIdentity.PartyClient`
 
 - Types: `CK.Observable.ServerSample.App.ISliderCommand, CK.Observable.ServerSample.App`, `CK.Observable.ServerSample.App.IMultiEventCommand, CK.Observable.ServerSample.App`
 
-### Client feature `NgApp`
+### Client feature `TypeScript`
 
-Package: `CK.TS.Angular`
+Package: `CK.TypeScript`
 
 Build time:
 
 | Key | Value |
 |---|---|
-| RequestPath | `/` |
-| DevServerPort | `4600` |
 | TargetProjectPath | *(none)* *(default)* |
 | DefaultTypeScriptVersion | *(none)* *(default)* |
 | IntegrationMode | *(none)* *(default)* |
@@ -60,6 +59,19 @@ Build time:
 | TypeFilterName | *(none)* *(default)* |
 | Barrels | *(none)* *(default)* |
 | Types | *(none)* *(default)* |
+| ProjectPath | *(none)* *(default)* |
+| Facts | `{}` *(default)* |
+
+### Client feature `NgApp`
+
+Package: `CK.TS.Angular`
+
+Build time:
+
+| Key | Value |
+|---|---|
+| RequestPath | `/` |
+| DevServerPort | `4600` |
 
 ### Client feature `Hosting`
 
