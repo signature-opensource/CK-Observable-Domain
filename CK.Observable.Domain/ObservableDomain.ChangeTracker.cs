@@ -34,6 +34,8 @@ public partial class ObservableDomain
 
         readonly List<ObservableEvent> _changeEvents;
         readonly Dictionary<ObservableObject, List<PropertyInfo>?> _newObjects;
+        // The values of the exported properties of the new objects, read by CaptureNewObjectValues.
+        readonly List<(ObservableObject Object, string PropertyName, object? Value)> _newObjectValues;
         readonly Dictionary<long, PropChanged> _propChanged;
         // A new list is allocated each time since commands can be appended to it after the commit, during the
         // OnSuccessfulTransaction raising.
@@ -43,6 +45,7 @@ public partial class ObservableDomain
         {
             _changeEvents = new List<ObservableEvent>();
             _newObjects = new Dictionary<ObservableObject, List<PropertyInfo>?>( PureObjectRefEqualityComparer<ObservableObject>.Default );
+            _newObjectValues = new List<(ObservableObject, string, object?)>();
             _propChanged = new Dictionary<long, PropChanged>();
             _commands = new List<ObservableDomainCommand>();
         }
@@ -55,28 +58,20 @@ public partial class ObservableDomain
         {
             Debug.Assert( rollbacked == null || !rollbacked.Failure.Success );
             _changeEvents.RemoveAll( e => e is ICollectionEvent c && c.Object.IsDestroyed );
+            // On success, DoModifyAndCommit already read the values: this call reads nothing.
+            // After a rollback, it reads the new objects of the rollback (if any), as before.
+            CaptureNewObjectValues();
             foreach( var p in _propChanged.Values )
             {
                 if( !p.Object.IsDestroyed )
                 {
                     _changeEvents.Add( new PropertyChangedEvent( p.Object, p.Info.PropertyId, p.Info.PropertyName, p.FinalValue ) );
-                    if( _newObjects.TryGetValue( p.Object, out var exportables ) )
-                    {
-                        Debug.Assert( exportables != null, "If the object is not exportable, there must be no property changed events." );
-                        int idx = exportables.IndexOf( exp => exp.Name == p.Info.PropertyName );
-                        if( idx >= 0 ) exportables.RemoveAt( idx );
-                    }
                 }
             }
-            foreach( var kv in _newObjects )
+            foreach( var (o, propertyName, value) in _newObjectValues )
             {
-                if( kv.Value == null || kv.Value.Count == 0 ) continue;
-                foreach( var exp in kv.Value )
-                {
-                    object? propValue = exp.GetValue( kv.Key );
-                    var pInfo = ensurePropertInfo( exp.Name );
-                    _changeEvents.Add( new PropertyChangedEvent( kv.Key, pInfo.PropertyId, pInfo.PropertyName, propValue ) );
-                }
+                var pInfo = ensurePropertInfo( propertyName );
+                _changeEvents.Add( new PropertyChangedEvent( o, pInfo.PropertyId, pInfo.PropertyName, value ) );
             }
             var result = new TransactionDoneEventArgs( domain,
                                                              domain.FindPropertyId,
@@ -90,12 +85,45 @@ public partial class ObservableDomain
         }
 
         /// <summary>
-        /// Clears all events collected so far from the 3 internal lists and allocates a new empty command list for the next transaction.
+        /// Reads the exported properties of the new objects that are not read yet. A property that raised its own
+        /// change event is not read: its final value is in the change event.
+        /// <para>
+        /// A property getter is code of the domain: it can throw. ObservableDomain calls this method at the end of the
+        /// transaction code, so that an exception is a transaction error and not an exception out of the <see cref="Commit"/>
+        /// with the domain's lock held.
+        /// </para>
+        /// </summary>
+        public void CaptureNewObjectValues()
+        {
+            foreach( var p in _propChanged.Values )
+            {
+                if( !p.Object.IsDestroyed && _newObjects.TryGetValue( p.Object, out var exportables ) )
+                {
+                    Debug.Assert( exportables != null, "If the object is not exportable, there must be no property changed events." );
+                    int idx = exportables.IndexOf( exp => exp.Name == p.Info.PropertyName );
+                    if( idx >= 0 ) exportables.RemoveAt( idx );
+                }
+            }
+            foreach( var kv in _newObjects )
+            {
+                if( kv.Value == null || kv.Value.Count == 0 ) continue;
+                foreach( var exp in kv.Value )
+                {
+                    _newObjectValues.Add( (kv.Key, exp.Name, exp.GetValue( kv.Key )) );
+                }
+                // The values are read: the next call does not read them again.
+                kv.Value.Clear();
+            }
+        }
+
+        /// <summary>
+        /// Clears all events collected so far from the internal lists and allocates a new empty command list for the next transaction.
         /// </summary>
         public void Reset()
         {
             _changeEvents.Clear();
             _newObjects.Clear();
+            _newObjectValues.Clear();
             _propChanged.Clear();
             _commands = new List<ObservableDomainCommand>();
         }
