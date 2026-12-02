@@ -244,14 +244,15 @@ public partial class ObservableDomain
 
     /// <summary>
     /// Returns the created Transaction XOR an IObservableDomainClient.OnTransactionStart exception.
-    /// Write lock must be held before the call and kept until (but released on error).
+    /// The upgradeable read lock and the write lock must be held before the call. They are kept on success
+    /// and released on error.
     /// </summary>
     /// <param name="m">The monitor to use.</param>
     /// <param name="throwException">Whether to throw or return the potential IObservableDomainClient.OnTransactionStart exception.</param>
     /// <returns>The transaction XOR the IObservableDomainClient.OnTransactionStart exception.</returns>
     (Transaction?, Exception?) DoCreateObservableTransaction( IActivityMonitor m, bool throwException )
     {
-        Debug.Assert( m != null && _lock.IsWriteLockHeld );
+        Debug.Assert( m != null && _lock.IsWriteLockHeld && _lock.IsUpgradeableReadLockHeld );
         var startTime = DateTime.UtcNow;
         // This group is left Open on success. It will be closed at the end of the transaction.
         IDisposableGroup group = null!;
@@ -268,7 +269,9 @@ public partial class ObservableDomain
         {
             m.Error( "While calling IObservableDomainClient.OnTransactionStart().", ex );
             group.Dispose();
+            // ModifyAsync takes both locks: both are released.
             _lock.ExitWriteLock();
+            _lock.ExitUpgradeableReadLock();
             if( throwException ) throw;
             return (null, ex);
         }
@@ -354,6 +357,21 @@ public partial class ObservableDomain
                     t.Monitor.Error( "Unhandled exception while calling DomainClient.OnUnhandledError with the previous exception.", exOnUnhandled );
                     t.AddError( exOnUnhandled );
                 }
+            }
+        }
+        // The exported properties of the new objects are read here, after the try/catch above: their values are also
+        // necessary when the client swallowed an exception. A getter that throws is a transaction error. The client cannot
+        // swallow it, because the new object cannot be published without the value.
+        if( t.Errors.Count == 0 )
+        {
+            try
+            {
+                _changeTracker.CaptureNewObjectValues();
+            }
+            catch( Exception ex )
+            {
+                t.Monitor.Error( "While reading the exported properties of the new objects.", ex );
+                t.AddError( ex );
             }
         }
         return t.Commit();

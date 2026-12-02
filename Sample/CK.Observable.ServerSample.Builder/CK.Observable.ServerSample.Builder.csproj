@@ -6,7 +6,7 @@
   <ItemGroup>
     <PackageReference Include="CK.AppIdentity.Engine" Version="3.0.0-0.linux" />
     <PackageReference Include="CK.Cris.Executor.Engine" Version="3.0.0-0.linux" />
-    <PackageReference Include="CK.Cris.AspNet.Engine" Version="3.0.0-0.linux" />
+    <PackageReference Include="CK.Cris.AspNet.Engine" Version="3.0.0" />
     <PackageReference Include="CK.AppBuilder" Version="36.0.0-0.linux" />
     <PackageReference Include="CK.TS.Angular.Engine" Version="3.0.1-0.linux" />
   </ItemGroup>
