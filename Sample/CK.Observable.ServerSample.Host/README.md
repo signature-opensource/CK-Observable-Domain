@@ -19,7 +19,7 @@ the builder's `ckonf.json`: `NgApp`, and `Hosting` with the `RequestPath` `/`): 
 The `appsettings.json` of the host configures its party, `CK-Observable/$ServerSample`, and its HTTP endpoint:
 
 ```jsonc
-"CK-AppIdentity": {
+"AppIdentity": {
   "FullName": "CK-Observable/$ServerSample",
   "Local": {
     "HttpEndpoint": { "Urls": "http://localhost:5600" }

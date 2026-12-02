@@ -58,7 +58,8 @@ public class ApplyEnsureDomainOptionsTests
         AppIdentity.ApplicationIdentityService? identityService = null;
         if( mode == "WithAppIdentityService" )
         {
-            var identityServiceConfig = AppIdentity.ApplicationIdentityServiceConfiguration.CreateEmpty();
+            // Without a host, the configuration names the party.
+            var identityServiceConfig = AppIdentity.AppIdentityConfiguration.Create( TestHelper.Monitor, c => c["FullName"] = "Test/$League" )!;
             identityService = new AppIdentity.ApplicationIdentityService( identityServiceConfig, emptyServices );
             identityService.Heartbeat.Sync += Heartbeat_Sync;
         }
