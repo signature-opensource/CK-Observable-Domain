@@ -17,6 +17,7 @@ The types of the packages of the App project (discovered from its folder).
 | Package | Configurable types |
 |---|---|
 | CK.AppIdentity | DevRunningStatus |
+| CK.AppIdentity.Abstractions | AppIdentity |
 | CK.AppIdentity.HttpEndpoint | ForwardedHeaders, HttpEndpoint |
 | CK.AppIdentity.PartyClient | PartyClient |
 | CK.Cris.Executor | CrisExecutionHost |
@@ -25,6 +26,23 @@ The types of the packages of the App project (discovered from its folder).
 | CK.TypeScript | TypeScript |
 
 ## The singletons
+
+### Singleton `AppIdentity`
+
+Package: `CK.AppIdentity.Abstractions`, type: `CK.AppIdentity.AppIdentityConfiguration`
+
+| Key | Value |
+|---|---|
+| FullName | `CK-Observable/$ServerSample` |
+| DomainName | *(none)* *(default)* |
+| PartyName | *(none)* *(default)* |
+| EnvironmentName | *(none)* *(default)* |
+| Local | `{"PublicUrl":null,"Features":["HttpEndpoint","Client","PartyClient"]}` |
+| Remotes | `{}` *(default)* |
+| Tenants | `{}` *(default)* |
+| StoreRootPath | *(none)* *(default)* |
+| TrashBinRetention | `7.00:00:00` *(default)* |
+| StrictConfigurationMode | *(none)* *(default)* |
 
 ### Singleton `CrisExecutionHost`
 
