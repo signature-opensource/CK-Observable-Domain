@@ -280,3 +280,4 @@ CodeCakeBuilder/[Rr]eleases/
 **/.yarn/ck-install-state
 # The stores of the test parties (CK.Testing.Engine.HttpEndpoint: one per test project).
 /Tests/*/TestStore/
+[Ll]ogs/
