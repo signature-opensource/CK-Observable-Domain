@@ -701,7 +701,23 @@ public partial class ObservableDomain : IObservableDomain, IDisposable, IObserva
     List<CKExceptionData>? RaiseTransactionEventResult( TransactionDoneEventArgs result )
     {
         List<CKExceptionData>? errors = null;
-        _inspectorEvent?.Invoke( result );
+        // This runs with the upgradeable read lock held: an exception must not leave this method.
+        // An inspector only observes the committed transaction: its error is logged, it does not fail the transaction.
+        var inspectors = _inspectorEvent;
+        if( inspectors != null )
+        {
+            foreach( var i in inspectors.GetInvocationList() )
+            {
+                try
+                {
+                    ((Action<ITransactionDoneEvent>)i).Invoke( result );
+                }
+                catch( Exception ex )
+                {
+                    result.Monitor.Error( "Error while raising IObservableDomainInspector.TransactionDone event.", ex );
+                }
+            }
+        }
         var h = TransactionDone;
         if( h != null )
         {
