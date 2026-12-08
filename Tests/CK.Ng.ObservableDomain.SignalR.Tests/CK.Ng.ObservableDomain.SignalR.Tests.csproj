@@ -4,8 +4,8 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CK.AppIdentity" Version="4.0.0-0.uc.7.ci.35" />
-    <PackageReference Include="CK.Cris.AspNet.Engine" Version="4.0.0-0.uc.2.ci.27" />
+    <PackageReference Include="CK.AppIdentity" Version="4.0.0-0.uc.7.ci.36" />
+    <PackageReference Include="CK.Cris.AspNet.Engine" Version="4.0.0-0.uc.2.ci.30" />
     <PackageReference Include="CK.Testing.Engine.HttpEndpoint" Version="25.0.0-0.uc.7.ci.159" />
     <PackageReference Include="CK.Testing.Nunit" Version="18.0.0-0.uc.2" />
     <PackageReference Include="CK.Testing.Engine.TypeScript" Version="4.0.0-0.uc.7.ci.140" />
