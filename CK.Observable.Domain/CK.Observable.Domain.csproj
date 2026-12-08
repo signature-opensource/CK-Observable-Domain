@@ -3,11 +3,11 @@
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CK.StObj.Model" Version="37.0.0-0.uc-linux.0.ci.155" />
-    <PackageReference Include="CK.ActivityMonitor.SimpleSender" Version="28.0.0-0.uc-linux" />
-    <PackageReference Include="CK.PerfectEvent" Version="30.0.0-0.uc-linux" />
+    <PackageReference Include="CK.StObj.Model" Version="37.0.0-0.uc.7.ci.156" />
+    <PackageReference Include="CK.ActivityMonitor.SimpleSender" Version="28.0.0-0.uc.1.ci.10" />
+    <PackageReference Include="CK.PerfectEvent" Version="30.0.0-0.uc.2.ci.9" />
     <PackageReference Include="System.Threading.Channels" Version="10.0.14" />
-    <PackageReference Include="CK.BinarySerialization.Sliced" Version="16.0.0-0.uc-linux" />
+    <PackageReference Include="CK.BinarySerialization.Sliced" Version="16.0.0-0.uc.2.ci.9" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="MSBuild/CK.Observable.Domain.targets">
