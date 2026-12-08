@@ -1,0 +1,79 @@
+{
+  "Cris": {
+    "Commands": [
+      {
+        "Name": "CK.Cris.AmbientValues.IAmbientValuesCollectCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "CK.Cris.AmbientValues.IAmbientValues?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.Cris.AmbientValues.AmbientValuesService",
+          "Method": "GetValues"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": [
+          "CK.Cris.CrisCultureService.GetCultureAmbientValue"
+        ],
+        "Route": "/.cris"
+      },
+      {
+        "Name": "CK.Observable.ServerSample.App.IMultiEventCommand",
+        "Kind": "Command",
+        "Exposure": "Public",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.Observable.ServerSample.App.SampleDriver",
+          "Method": "HandleMultiEventCommandAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": [],
+        "Route": "/.cris"
+      },
+      {
+        "Name": "CK.Observable.ServerSample.App.ISliderCommand",
+        "Kind": "Command",
+        "Exposure": "Public",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.Observable.ServerSample.App.SampleDriver",
+          "Method": "HandleSliderCommandAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": [],
+        "Route": "/.cris"
+      },
+      {
+        "Name": "CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand",
+        "Kind": "CommandWithResult",
+        "Exposure": "Public",
+        "Result": "string?",
+        "Sensitive": false,
+        "AmbientValues": [],
+        "Handler": {
+          "Type": "CK.Observable.WebSocketWatcher.ObservableDomainWatcherManager",
+          "Method": "HandleStartOrRestartWatchAsync"
+        },
+        "IncomingValidators": [],
+        "HandlingValidators": [],
+        "Configurators": [],
+        "Restorers": [],
+        "PostHandlers": [],
+        "Route": "/.cris"
+      }
+    ],
+    "Events": []
+  }
+}

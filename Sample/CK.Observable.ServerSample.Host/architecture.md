@@ -106,6 +106,21 @@ Build time:
 
 Package: `CK.TS.AspNet.Clients`
 
+## The Cris commands
+
+### The commands
+
+| Command | Exposure | Handler | Route |
+|---|---|---|---|
+| `CK.Cris.AmbientValues.IAmbientValuesCollectCommand` | Public | `CK.Cris.AmbientValues.AmbientValuesService.GetValues` | `/.cris` |
+| `CK.Observable.ServerSample.App.IMultiEventCommand` | Public | `CK.Observable.ServerSample.App.SampleDriver.HandleMultiEventCommandAsync` | `/.cris` |
+| `CK.Observable.ServerSample.App.ISliderCommand` | Public | `CK.Observable.ServerSample.App.SampleDriver.HandleSliderCommandAsync` | `/.cris` |
+| `CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand` | Public | `CK.Observable.WebSocketWatcher.ObservableDomainWatcherManager.HandleStartOrRestartWatchAsync` | `/.cris` |
+
+### The events
+
+*(none)*
+
 ## The other root keys
 
 The App owns none of them (no configurable type, no structural key): they are the sections that its host reads.
