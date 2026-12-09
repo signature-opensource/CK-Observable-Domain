@@ -229,9 +229,9 @@ public class SavePathTests
             int skipped = driver.Domain.TransactionSerialNumber;
             var clientA = new TsClientEmulator();
             clientA.ApplyDomainExport( driver.Domain.ExportToString()! );
-            // Since CK.Observable.Domain 20.1 the collector also pushes empty transactions. The recorder starts
-            // after the export, so it records only the pushes that the client must apply.
-            var pushes = new PushRecorder( driver );
+            // Since CK.Observable.Domain 20.1 the collector also pushes empty transactions: only the pushes after
+            // the export are the ones that the client must apply.
+            var pushes = new PushRecorder( driver ) { After = clientA.TranNum };
 
             var saver = driver.Saver.ShouldNotBeNull();
             var limit = DateTime.UtcNow.AddSeconds( 5 );
@@ -287,6 +287,7 @@ public class SavePathTests
         {
             var live = new TsClientEmulator();
             live.ApplyDomainExport( driver.Domain.ExportToString()! );
+            pushes.After = live.TranNum;
 
             // Change 1 claims the save window. Change 2 is skipped and starts the trailing timer.
             await driver.Domain.ModifyThrowAsync( monitor, () => new OCounter { Count = 1 }, waitForDomainPostActionsCompletion: true );
@@ -359,20 +360,31 @@ public class SavePathTests
     /// <summary>
     /// Records the pushes of the watcher: the same JSON as ObservableDomainWatcher.DomainSubscription.OnDomainChangedAsync
     /// (WebSocketWatcher, tag v18.0.8, lines 205-217) without the domain name.
+    /// <para>
+    /// The pushes are asynchronous: the push of a transaction that a client export already contains (the transaction of
+    /// the start, for instance) can come after the export. Only the pushes after <see cref="After"/> (the transaction
+    /// number of the export) are the ones that the client must apply.
+    /// </para>
     /// </summary>
     sealed class PushRecorder
     {
-        readonly List<string> _pushes = new List<string>();
+        readonly List<(int N, string Json)> _pushes = new List<(int, string)>();
 
         public PushRecorder( IObservableDomainDriver driver )
         {
             driver.EventCollector.LastEventChanged.Async += ( monitor, e, cancel ) =>
             {
                 string json = $"{{\"N\":{e.TransactionNumber},\"E\":[[{e.ExportedEvents}]],\"L\":{e.LastExportedTransactionNumber}}}";
-                lock( _pushes ) _pushes.Add( json );
+                lock( _pushes ) _pushes.Add( (e.TransactionNumber, json) );
                 return Task.CompletedTask;
             };
         }
+
+        /// <summary>
+        /// Gets or sets the transaction number of the client export: the pushes of this transaction and of the
+        /// previous ones are ignored.
+        /// </summary>
+        public int After { get; set; }
 
         public async Task<string> WaitForAsync( int count )
         {
@@ -381,11 +393,12 @@ public class SavePathTests
             {
                 lock( _pushes )
                 {
-                    if( _pushes.Count >= count ) return _pushes[count - 1];
+                    var applicable = _pushes.Where( p => p.N > After ).ToList();
+                    if( applicable.Count >= count ) return applicable[count - 1].Json;
                 }
                 await Task.Delay( 10 );
             }
-            lock( _pushes ) throw new TimeoutException( $"Push n°{count} did not come. Pushes: {string.Join( " ; ", _pushes )}" );
+            lock( _pushes ) throw new TimeoutException( $"Push n°{count} after transaction {After} did not come. Pushes: {string.Join( " ; ", _pushes.Select( p => p.Json ) )}" );
         }
     }
 }
