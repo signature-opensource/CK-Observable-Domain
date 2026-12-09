@@ -5,8 +5,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="CK.Ng.Cris.AspNet" Version="4.0.0-0.uc.3.ci.34" />
-        <PackageReference Include="CK.Ng.AspNet.WebSocketChannel" Version="4.0.0-0.uc.3.ci.28" />
+        <PackageReference Include="CK.Ng.Cris.AspNet" Version="4.0.0-0.uc.4" />
+        <PackageReference Include="CK.Ng.AspNet.WebSocketChannel" Version="4.0.0-0.uc.4" />
     </ItemGroup>
 
     <ItemGroup>
