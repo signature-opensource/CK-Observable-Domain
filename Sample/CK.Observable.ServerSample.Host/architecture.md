@@ -20,6 +20,7 @@ The types of the Model packages that the App project references (its heads and w
 | CK.AppIdentity.Abstractions | AppIdentity |
 | CK.AppIdentity.HttpEndpoint | ForwardedHeaders, HttpEndpoint |
 | CK.AppIdentity.PartyClient | PartyClient |
+| CK.Cris | Cris |
 | CK.Cris.Executor | CrisExecutionHost |
 | CK.TS.Angular | NgApp |
 | CK.TS.AspNet.Clients | Hosting, StaticFiles |
@@ -43,6 +44,14 @@ Package: `CK.AppIdentity.Abstractions`, type: `CK.AppIdentity.AppIdentityConfigu
 | StoreRootPath | *(none)* *(default)* |
 | TrashBinRetention | `7.00:00:00` *(default)* |
 | StrictConfigurationMode | *(none)* *(default)* |
+
+### Singleton `Cris`
+
+Package: `CK.Cris`, type: `CK.Cris.CrisConfiguration`
+
+| Key | Value |
+|---|---|
+| Frontiers | *(none)* *(default)* |
 
 ### Singleton `CrisExecutionHost`
 
