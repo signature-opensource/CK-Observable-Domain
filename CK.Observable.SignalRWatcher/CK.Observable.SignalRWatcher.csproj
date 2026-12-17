@@ -4,7 +4,6 @@
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <PackageReference Include="CK.Cris.Typescript" Version="4.0.1-0.configurator.1" />
     <PackageReference Include="CK.Cris.AspNet" Version="4.0.1-0.configurator.1" />
   </ItemGroup>
   <ItemGroup>
