@@ -44,7 +44,8 @@ public class TSTests
         var targetProjectPath = TestHelper.GetTypeScriptInlineTargetProjectPath();
 
         var configuration = TestHelper.CreateDefaultEngineConfiguration();
-        configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath );
+        // The App serves "/.cris" (CK.Cris.AspNet): the client has a frontier.
+        configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath ).EnsureCrisFrontier();
         configuration.FirstBinPath.Assemblies.Add( "CK.Observable.SignalRWatcher" );
         configuration.FirstBinPath.Assemblies.Add( "CK.Cris.AspNet" );
         await configuration.RunSuccessfullyAsync();

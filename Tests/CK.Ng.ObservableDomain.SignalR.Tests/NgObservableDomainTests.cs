@@ -23,7 +23,7 @@ public class NgObservableDomainTests
         configuration.FirstBinPath.Assemblies.AddRange( ["CK.Ng.ObservableDomain.SignalR", "CK.Ng.Cris.AspNet"] );
         configuration.FirstBinPath.Types.Add( typeof( NgODTestPackage ) );
 
-        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath );
+        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath ).EnsureCrisFrontier();
 
         var map = (await configuration.RunSuccessfullyAsync()).LoadMap();
         await using var server = await map.CreateRunningAspNetServerAsync();

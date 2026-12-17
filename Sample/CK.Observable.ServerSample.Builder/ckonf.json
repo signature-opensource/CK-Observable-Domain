@@ -34,9 +34,11 @@
         },
         "PartyClient": {
           "ObservableDomainNgSample": {
-            "Types": [ "CK.Observable.ServerSample.App.ISliderCommand, CK.Observable.ServerSample.App", "CK.Observable.ServerSample.App.IMultiEventCommand, CK.Observable.ServerSample.App" ],
             "TypeScript": true, "NgApp": { "RequestPath": "/", "DevServerPort": 4600 },
-            "Hosting": true
+            "Hosting": true,
+            "Cris": { "Frontier": [ "CK.Observable.ServerSample.App.ISliderCommand, CK.Observable.ServerSample.App",
+                                    "CK.Observable.ServerSample.App.IMultiEventCommand, CK.Observable.ServerSample.App",
+                                    "CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand, CK.Observable.WebSocketWatcher" ] }
           }
         }
       }

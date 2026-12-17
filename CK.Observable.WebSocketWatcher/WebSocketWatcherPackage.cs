@@ -14,6 +14,7 @@ namespace CK.Observable.WebSocketWatcher;
 /// </summary>
 [TypeScriptPackage]
 [TypeScriptFile( "WebSocketObservableDomainConnection.ts", "WebSocketObservableDomainConnection" )]
+[RegisterTypeScriptType( typeof( IObservableDomainWatcherStartOrRestartCommand ) )]
 [Requires<TSObservableDomainPackage, WebSocketChannelPackage>]
 public class WebSocketWatcherPackage : TypeScriptPackage
 {

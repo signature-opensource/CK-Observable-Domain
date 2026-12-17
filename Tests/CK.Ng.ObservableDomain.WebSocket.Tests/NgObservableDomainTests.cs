@@ -29,7 +29,7 @@ public class NgObservableDomainTests
         configuration.FirstBinPath.Types.Add( typeof( SampleConfigurator ) );
         configuration.FirstBinPath.Types.Add( typeof( SampleAsyncConfigurator ) );
 
-        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath );
+        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath ).EnsureCrisFrontier();
 
         TestHelper.Monitor.MinimalFilter = LogFilter.Debug;
         using( var collector = GrandOutput.Default!.CreateMemoryCollector( 256 ) )

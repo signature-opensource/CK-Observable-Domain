@@ -1,5 +1,4 @@
 using CK.Cris;
-using CK.TypeScript;
 
 namespace CK.Observable.WebSocketWatcher;
 
@@ -8,7 +7,6 @@ namespace CK.Observable.WebSocketWatcher;
 /// Returns the initial JSON payload: either a full domain export or the missed transaction events since
 /// <see cref="TransactionNumber"/>.
 /// </summary>
-[TypeScriptType]
 public interface IObservableDomainWatcherStartOrRestartCommand : ICommand<string>
 {
     /// <summary>
