@@ -9,7 +9,7 @@ namespace CK.Observable.WebSocketWatcher;
 /// <see cref="TransactionNumber"/>.
 /// </summary>
 [TypeScriptType]
-public interface IObservableDomainWatcherStartOrRestartCommand : ICommand<string>
+public partial interface IObservableDomainWatcherStartOrRestartCommand : ICommand<string>
 {
     /// <summary>
     /// The WebSocket connection identifier (provided on connect).
