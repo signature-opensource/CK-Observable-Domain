@@ -21,6 +21,7 @@ The types of the Model packages that the App project references (its heads and w
 | CK.AppIdentity.HttpEndpoint | ForwardedHeaders, HttpEndpoint |
 | CK.AppIdentity.PartyClient | PartyClient |
 | CK.Cris | Cris |
+| CK.Cris.AspNet | Cris |
 | CK.Cris.Executor | CrisExecutionHost |
 | CK.TS.Angular | NgApp |
 | CK.TS.AspNet.Clients | Hosting, StaticFiles |
@@ -75,8 +76,6 @@ Package: `CK.AppIdentity.PartyClient`
 
 ## The client 'ObservableDomainNgSample' of '$ServerSample'
 
-- Types: `CK.Observable.ServerSample.App.ISliderCommand, CK.Observable.ServerSample.App`, `CK.Observable.ServerSample.App.IMultiEventCommand, CK.Observable.ServerSample.App`
-
 ### Client feature `TypeScript`
 
 Package: `CK.TypeScript`
@@ -94,7 +93,6 @@ Build time:
 | EnableTSProjectReferences | *(none)* *(default)* |
 | DefaultCulture | *(none)* *(default)* |
 | ActiveCultures | *(none)* *(default)* |
-| TypeFilterName | *(none)* *(default)* |
 | Barrels | *(none)* *(default)* |
 | LibraryVersions | *(none)* *(default)* |
 | IgnoreVersionsBound | *(none)* *(default)* |
@@ -118,6 +116,16 @@ Build time:
 
 Package: `CK.TS.AspNet.Clients`
 
+### Client feature `Cris`
+
+Package: `CK.Cris.AspNet`
+
+Build time:
+
+| Key | Value |
+|---|---|
+| Frontier | `{"Key":"Frontier","Path":"ckonf:App:AppIdentity:Local:PartyClient:ObservableDomainNgSample:Cris:Frontier","Value":null,"HasChildren":true}` |
+
 ## The Cris commands
 
 ### The commands
@@ -132,6 +140,12 @@ Package: `CK.TS.AspNet.Clients`
 ### The events
 
 *(none)*
+
+## The Cris clients
+
+| Client | Frontier | Filter | Commands |
+|---|---|---|---|
+| `ObservableDomainNgSample` | `["CK.Observable.ServerSample.App.ISliderCommand, CK.Observable.ServerSample.App", "CK.Observable.ServerSample.App.IMultiEventCommand, CK.Observable.ServerSample.App", "CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand, CK.Observable.WebSocketWatcher"]` | `Client:ObservableDomainNgSample` | `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.Observable.ServerSample.App.IMultiEventCommand`, `CK.Observable.ServerSample.App.ISliderCommand`, `CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand` |
 
 ## The other root keys
 

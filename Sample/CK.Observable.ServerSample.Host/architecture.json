@@ -75,5 +75,20 @@
       }
     ],
     "Events": []
+  },
+  "CrisClients": {
+    "Clients": [
+      {
+        "Name": "ObservableDomainNgSample",
+        "Frontier": "[\"CK.Observable.ServerSample.App.ISliderCommand, CK.Observable.ServerSample.App\", \"CK.Observable.ServerSample.App.IMultiEventCommand, CK.Observable.ServerSample.App\", \"CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand, CK.Observable.WebSocketWatcher\"]",
+        "Filter": "Client:ObservableDomainNgSample",
+        "Commands": [
+          "CK.Cris.AmbientValues.IAmbientValuesCollectCommand",
+          "CK.Observable.ServerSample.App.IMultiEventCommand",
+          "CK.Observable.ServerSample.App.ISliderCommand",
+          "CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand"
+        ]
+      }
+    ]
   }
 }
