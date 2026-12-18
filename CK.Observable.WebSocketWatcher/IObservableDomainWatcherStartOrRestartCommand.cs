@@ -7,7 +7,7 @@ namespace CK.Observable.WebSocketWatcher;
 /// Returns the initial JSON payload: either a full domain export or the missed transaction events since
 /// <see cref="TransactionNumber"/>.
 /// </summary>
-public interface IObservableDomainWatcherStartOrRestartCommand : ICommand<string>
+public partial interface IObservableDomainWatcherStartOrRestartCommand : ICommand<string>
 {
     /// <summary>
     /// The WebSocket connection identifier (provided on connect).
