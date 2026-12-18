@@ -124,7 +124,7 @@ Build time:
 
 | Key | Value |
 |---|---|
-| Frontier | `{"Key":"Frontier","Path":"ckonf:App:AppIdentity:Local:PartyClient:ObservableDomainNgSample:Cris:Frontier","Value":null,"HasChildren":true}` |
+| Frontier | `["CK.Observable.ServerSample.App.ISliderCommand, CK.Observable.ServerSample.App","CK.Observable.ServerSample.App.IMultiEventCommand, CK.Observable.ServerSample.App","CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand, CK.Observable.WebSocketWatcher"]` |
 
 ## The Cris commands
 
