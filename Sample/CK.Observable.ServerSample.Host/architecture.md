@@ -52,7 +52,7 @@ Package: `CK.Cris`, type: `CK.Cris.CrisConfiguration`
 
 | Key | Value |
 |---|---|
-| Frontiers | *(none)* *(default)* |
+| Frontiers | `{}` *(default)* |
 
 ### Singleton `CrisExecutionHost`
 
@@ -124,7 +124,7 @@ Build time:
 
 | Key | Value |
 |---|---|
-| Frontier | `["CK.Observable.ServerSample.App.ISliderCommand, CK.Observable.ServerSample.App","CK.Observable.ServerSample.App.IMultiEventCommand, CK.Observable.ServerSample.App","CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand, CK.Observable.WebSocketWatcher"]` |
+| Frontier | `{"Types":["CK.Observable.ServerSample.App.ISliderCommand, CK.Observable.ServerSample.App","CK.Observable.ServerSample.App.IMultiEventCommand, CK.Observable.ServerSample.App","CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand, CK.Observable.WebSocketWatcher"],"ExcludedTypes":[]}` |
 
 ## The Cris commands
 
@@ -145,7 +145,7 @@ Build time:
 
 | Client | Frontier | Filter | Commands |
 |---|---|---|---|
-| `ObservableDomainNgSample` | `["CK.Observable.ServerSample.App.ISliderCommand, CK.Observable.ServerSample.App", "CK.Observable.ServerSample.App.IMultiEventCommand, CK.Observable.ServerSample.App", "CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand, CK.Observable.WebSocketWatcher"]` | `Client:ObservableDomainNgSample` | `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.Observable.ServerSample.App.IMultiEventCommand`, `CK.Observable.ServerSample.App.ISliderCommand`, `CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand` |
+| `ObservableDomainNgSample` | `{ "Types": [ "CK.Observable.ServerSample.App.ISliderCommand, CK.Observable.ServerSample.App", "CK.Observable.ServerSample.App.IMultiEventCommand, CK.Observable.ServerSample.App", "CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand, CK.Observable.WebSocketWatcher" ] }` | `Client:ObservableDomainNgSample` | `CK.Cris.AmbientValues.IAmbientValuesCollectCommand`, `CK.Observable.ServerSample.App.IMultiEventCommand`, `CK.Observable.ServerSample.App.ISliderCommand`, `CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand` |
 
 ## The other root keys
 
