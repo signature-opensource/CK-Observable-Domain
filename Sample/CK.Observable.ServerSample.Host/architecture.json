@@ -5,7 +5,7 @@
         "Name": "CK.Cris.AmbientValues.IAmbientValuesCollectCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "CK.Cris.AmbientValues.IAmbientValues?",
+        "Result": "CK.Cris.AmbientValues.IAmbientValues",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": {
@@ -59,7 +59,7 @@
         "Name": "CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "string?",
+        "Result": "string",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": {

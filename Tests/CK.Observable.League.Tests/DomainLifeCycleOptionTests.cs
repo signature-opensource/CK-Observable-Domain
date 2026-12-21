@@ -83,12 +83,14 @@ public class DomainLifeCycleOptionTests
             await shell.ModifyThrowAsync( TestHelper.Monitor, ( m, d ) =>
             {
                 d.TimeManager.IsRunning.ShouldBeTrue();
-                d.TimeManager.Remind( DateTime.UtcNow.AddMilliseconds( 100 ), OnTimer, null, null );
+                // The margin must cover this transaction (its snapshot and save) and the unload: under the load of a
+                // build, a 100 ms reminder could fire before the domain was released.
+                d.TimeManager.Remind( DateTime.UtcNow.AddMilliseconds( 500 ), OnTimer, null, null );
             } );
         }
         loader.IsLoaded.ShouldBeFalse( "The domain is not alive." );
-        await Task.Delay( 200 );
-        OnTimerCalled.ShouldBeFalse( "The reminder planned in 100 ms has not fired, even after 200 ms." );
+        await Task.Delay( 700 );
+        OnTimerCalled.ShouldBeFalse( "The reminder planned in 500 ms has not fired, even after 700 ms." );
         loader.IsLoaded.ShouldBeFalse( "The domain is obviously not alive." );
 
         await using( var shell = await loader.LoadAsync( TestHelper.Monitor ) )
