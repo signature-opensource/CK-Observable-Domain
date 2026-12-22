@@ -15,7 +15,7 @@ namespace CK.Ng.ObservableDomain.WebSocket;
 /// WSConnection of the application, it does not open a socket of its own.
 /// </para>
 /// </summary>
-[TypeScriptPackage]
+[NgPackage]
 [Requires<CrisAspNetPackage, WebSocketWatcherPackage, TSObservableDomainDualCasingPackage, NgWebSocketChannelPackage>]
 [TypeScriptFile( "observable-domain-provider.ts", "initializeObservableDomainClient", "OBSERVABLE_DOMAIN_CLIENT_CONFIGURATION" )]
 [NgProviderImport( "initializeObservableDomainClient" )]

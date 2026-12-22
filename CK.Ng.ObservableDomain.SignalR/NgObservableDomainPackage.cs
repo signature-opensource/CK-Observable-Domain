@@ -7,7 +7,7 @@ using CK.ObservableDomain;
 
 namespace CK.Ng.ObservableDomain;
 
-[TypeScriptPackage]
+[NgPackage]
 [Requires<CrisAspNetPackage, ObservableSignalRPackage, TSObservableDomainDualCasingPackage>]
 [TypeScriptFile( "observable-domain-provider.ts", "initializeObservableDomainClient", "OBSERVABLE_DOMAIN_CLIENT_CONFIGURATION" )]
 [NgProviderImport( "initializeObservableDomainClient", From = "@local/ck-gen/CK/Ng/ObservableDomain/observable-domain-provider" )]
