@@ -7,7 +7,7 @@ namespace CK.Observable.SignalRWatcher;
 [TypeScriptPackage]
 [TypeScriptImportLibrary( "@microsoft/signalr", "^8.0.17", DependencyKind.Dependency )]
 [TypeScriptFile( "SignalRObservableLeagueDomainService.ts", "SignalRObservableLeagueDomainService" )]
-[RegisterTypeScriptType( typeof( ISignalRObservableWatcherStartOrRestartCommand ) )]
+[RegisterTypeScriptType<ISignalRObservableWatcherStartOrRestartCommand>]
 [Requires<TSObservableDomainPackage>]
 public class ObservableSignalRPackage : TypeScriptPackage
 {
