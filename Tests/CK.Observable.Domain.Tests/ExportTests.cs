@@ -72,7 +72,7 @@ public class ExportTests
             var initial = d.ExportToString();
 
             await d.ModifyThrowAsync( TestHelper.Monitor, null );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
 
             d.TransactionSerialNumber.ShouldBe( 1, "Even if nothing changed, TransactionNumber is incremented." );
             LastEvent.TransactionNumber.ShouldBe( 1 );
@@ -90,7 +90,7 @@ public class ExportTests
             {
                 new Car( "Hello!" );
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
 
             LastEvent.TransactionNumber.ShouldBe( 2 );
             string t2 = LastEvent.ExportedEvents;
@@ -99,7 +99,7 @@ public class ExportTests
             {
                 d.AllObjects.Items.Single().Destroy();
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
 
             string t3 = LastEvent.ExportedEvents;
 
@@ -108,7 +108,7 @@ public class ExportTests
                 new MultiPropertyType();
 
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
 
             string t4 = LastEvent.ExportedEvents;
 
@@ -118,7 +118,7 @@ public class ExportTests
                 m.ChangeAll( "Pouf", 3, new Guid( "{B681AD83-A276-4A5C-A11A-4A22469B6A0D}" ) );
 
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
 
             string t5 = LastEvent.ExportedEvents;
 
@@ -128,7 +128,7 @@ public class ExportTests
                 m.SetDefaults();
 
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
 
             string t6 = LastEvent.ExportedEvents;
 
@@ -140,7 +140,7 @@ public class ExportTests
                 l.Add( "Two" );
 
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
 
             string t7 = LastEvent.ExportedEvents;
 
@@ -149,7 +149,7 @@ public class ExportTests
                 var l = d.AllObjects.Items.OfType<ObservableList<string>>().Single();
                 l[0] = "Three";
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
 
             string t8 = LastEvent.ExportedEvents;
 
@@ -183,7 +183,7 @@ public class ExportTests
 
             } );
             Debug.Assert( oneObject != null );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
 
             d.TransactionSerialNumber.ShouldBe( 1, "TransactionNumber is incremented." );
             LastEvent.TransactionNumber.ShouldBe( 1 );
@@ -202,7 +202,7 @@ public class ExportTests
                 oneObject.Add( 1 );
 
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
             d.TransactionSerialNumber.ShouldBe( 2, "TransactionNumber is incremented." );
             LastEvent.TransactionNumber.ShouldBe( 2 );
             LastEvent.ExportedEvents.ShouldBe( "[\"I\",0,0,1]" );
@@ -221,7 +221,7 @@ public class ExportTests
                 oneObject.Destroy();
 
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
 
             d.TransactionSerialNumber.ShouldBe( 3, "TransactionNumber is incremented." );
             LastEvent.TransactionNumber.ShouldBe( 3 );
@@ -257,7 +257,7 @@ public class ExportTests
                 var g2 = d.AllObjects.Items.OfType<Garage>().Single( g => g.CompanyName == null );
                 g2.CompanyName = "Signature Code";
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
             Debug.Assert( LastEvent != null );
 
             LastEvent.TransactionNumber.ShouldBe( 2 );
@@ -270,7 +270,7 @@ public class ExportTests
                 g2.Cars.Clear();
                 var newOne = new Mechanic( g2 ) { FirstName = "X", LastName = "Y" };
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
             LastEvent.TransactionNumber.ShouldBe( 3 );
             string t2 = LastEvent.ExportedEvents;
 
@@ -279,7 +279,7 @@ public class ExportTests
                 var spi = d.AllObjects.Items.OfType<Mechanic>().Single( m => m.LastName == "Spinelli" );
                 spi.Destroy();
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
             LastEvent.TransactionNumber.ShouldBe( 4 );
             string t3 = LastEvent.ExportedEvents;
             t3.ShouldBe( "[\"R\",17,5],[\"D\",25]" );
@@ -289,7 +289,7 @@ public class ExportTests
                 var g1 = d.AllObjects.Items.OfType<Garage>().Single( g => g.CompanyName == "Boite" );
                 g1.ReplacementCar.Remove( g1.Cars[0] );
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
             LastEvent.TransactionNumber.ShouldBe( 5 );
             string t4 = LastEvent.ExportedEvents;
             t4.ShouldBe( "[\"K\",3,{\"=\":4}]" );
@@ -318,7 +318,7 @@ public class ExportTests
                 d.Root.ProductStateList.Add( new RootSample.Product( p1 ) { Name = "Product n°1" } );
                 d.Root.CurrentProductState = d.Root.ProductStateList[0];
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
             Debug.Assert( LastEvent != null );
 
             d.Root.ProductStateList[0].OId.Index.ShouldBe( 7, "Product n°1 OId.Index is 7." );
@@ -340,7 +340,7 @@ public class ExportTests
             } );
             d.Root.ProductStateList[1].OId.Index.ShouldBe( 6, "Product n°2 OId.Index is 6." );
 
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
             string t1 = LastEvent.ExportedEvents;
             // p2 is the object n°5.
             t1.ShouldContain( @"[""N"",6,""""]" );
@@ -356,7 +356,7 @@ public class ExportTests
                 d.Root.SkipToNextProduct();
                 d.Root.CurrentProductState.Name.ShouldBe( "Product n°1" );
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
             string t2 = LastEvent.ExportedEvents;
             // Switch to Product n°1 (OId is 7).
             t2.ShouldContain( @"[""C"",0,1,{""="":7}]" );

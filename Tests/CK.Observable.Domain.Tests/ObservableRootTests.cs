@@ -43,7 +43,7 @@ public class ObservableRootTests
             {
                 d.Root.ToDoNumbers.Add( 42 );
             } );
-            await Task.Delay( 20 );
+            await eventCollector.WaitForPushAsync( () => LastEvent );
             string t1 = LastEvent.ExportedEvents;
             t1.ShouldBe( "" );
 
