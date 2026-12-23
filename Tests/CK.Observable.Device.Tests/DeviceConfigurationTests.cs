@@ -53,20 +53,27 @@ public class DeviceConfigurationTests
             device1.DeviceConfiguration.ShouldNotBeSameAs( config );
         } );
 
-        // Even if the ObservableDevice.Configuration is a safe clone and COULD be used to reconfigure the device,
-        // this is not really a good idea since this modifies an object that is not Observable (it's a value type
-        // from the domain's point of view).
+        // The local configuration reconfigures the device. The SampleDevice applies a reconfiguration when its period
+        // changes (a message-only change is a DeviceReconfiguredResult.None: nothing changes). The ObservableDevice gets
+        // the new configuration in a transaction of its sidekick (the device lifetime event): a fixed delay is exceeded
+        // on a loaded machine.
         await obs.ModifyThrowAsync( TestHelper.Monitor, () =>
         {
             config.Message = "I've been reconfigured!";
+            config.PeriodMilliseconds = 10;
             device1.LocalConfiguration.Value = config;
             device1.LocalConfiguration.SendDeviceConfigureCommand();
         } );
-        await Task.Delay( 20 );
+        await WaitForAsync( obs,
+                            () => ((SampleDeviceConfiguration?)device1.DeviceConfiguration)?.Message == "I've been reconfigured!",
+                            "The Device has been reconfigured." );
 
         obs.Read( TestHelper.Monitor, () =>
         {
-            ((SampleDeviceConfiguration)device1.DeviceConfiguration!).Message.ShouldBe( "Hello World!" );
+            var c = (SampleDeviceConfiguration)device1.DeviceConfiguration!;
+            c.PeriodMilliseconds.ShouldBe( 10 );
+            // The ObservableDevice.Configuration is still a safe clone.
+            c.ShouldNotBeSameAs( config );
         } );
 
         // By sending the destroy command from the domain, the Device is destroyed...
