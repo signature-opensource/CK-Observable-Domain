@@ -4,7 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <PackageReference Include="CK.TypeScript.Cris.AspNet" Version="5.0.0-0.configurator.3.ci.40" />
+    <PackageReference Include="CK.TypeScript.Cris.AspNet" Version="5.0.0-0.configurator.3.ci.43" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\CK.Observable.League\CK.Observable.League.csproj" />

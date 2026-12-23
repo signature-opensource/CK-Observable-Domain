@@ -21,8 +21,8 @@ The types of the Model packages that the App project references (its heads and w
 | CK.AppIdentity.HttpEndpoint | ForwardedHeaders, HttpEndpoint |
 | CK.AppIdentity.PartyClient | PartyClient |
 | CK.Cris | Cris |
-| CK.Cris.AspNet | Cris |
 | CK.Cris.Executor | CrisExecutionHost |
+| CK.Cris.PartyClient | Cris |
 | CK.TS.Angular | NgApp |
 | CK.TS.AspNet.Clients | Hosting, StaticFiles |
 | CK.TypeScript | TypeScript |
@@ -117,7 +117,7 @@ Package: `CK.TS.AspNet.Clients`
 
 ### Client feature `Cris`
 
-Package: `CK.Cris.AspNet`
+Package: `CK.Cris.PartyClient`
 
 Build time:
 
