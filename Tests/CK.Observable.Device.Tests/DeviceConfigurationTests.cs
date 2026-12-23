@@ -74,13 +74,26 @@ public class DeviceConfigurationTests
         {
             device1.SendDestroyDeviceCommand();
         } );
-        await Task.Delay( 20 );
+        // ...and the ObservableDevice is unbound by a transaction of the sidekick (its device lifetime event): a fixed
+        // delay is exceeded on a loaded machine.
+        await WaitForAsync( obs, () => !device1.IsBoundDevice, "The Device has been destroyed." );
 
         obs.Read( TestHelper.Monitor, () =>
         {
             device1.IsBoundDevice.ShouldBeFalse( "The Device has been destroyed." );
             device1.DeviceConfiguration.ShouldBeNull();
         } );
+    }
+
+    // Waits until a condition read in the domain is true (the sidekicks update the domain in their own transactions).
+    static async Task WaitForAsync( ObservableDomain obs, System.Func<bool> condition, string what )
+    {
+        var limit = System.DateTime.UtcNow.AddSeconds( 5 );
+        while( !obs.Read( TestHelper.Monitor, condition ) )
+        {
+            if( System.DateTime.UtcNow > limit ) Assert.Fail( $"Timeout: {what}" );
+            await Task.Delay( 5 );
+        }
     }
 
     [SerializationVersion( 0 )]
