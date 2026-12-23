@@ -1,1 +1,1 @@
-[assembly: CK.Setup.PreserveAssemblyReference( typeof( CK.Cris.AspNet.HttpCrisEndpointGenerator ) )]
+[assembly: CK.Setup.PreserveAssemblyReference( typeof( CK.Cris.TypeScriptCrisCommandGenerator ) )]
