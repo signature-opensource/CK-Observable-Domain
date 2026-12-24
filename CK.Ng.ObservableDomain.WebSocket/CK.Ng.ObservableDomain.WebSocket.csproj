@@ -6,7 +6,7 @@
 
     <ItemGroup>
         <PackageReference Include="CK.Ng.Cris.AspNet" Version="5.0.0-0.configurator.5" />
-        <PackageReference Include="CK.Ng.AspNet.WebSocketChannel" Version="4.0.2-0.configurator" />
+        <PackageReference Include="CK.Ng.AspNet.WebSocketChannel" Version="4.0.2-0.configurator.1" />
     </ItemGroup>
 
     <ItemGroup>
