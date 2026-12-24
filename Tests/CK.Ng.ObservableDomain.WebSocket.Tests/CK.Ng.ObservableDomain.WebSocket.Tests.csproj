@@ -5,7 +5,7 @@
     </PropertyGroup>
     <ItemGroup>
         <PackageReference Include="CK.AppIdentity" Version="4.0.2-0.configurator" />
-        <PackageReference Include="CK.TypeScript.Cris.AspNet.Engine" Version="5.0.0-0.configurator.4" />
+        <PackageReference Include="CK.TypeScript.Cris.AspNet.Engine" Version="5.0.0-0.configurator.5" />
         <PackageReference Include="CK.Testing.Engine.HttpEndpoint" Version="25.0.2-0.configurator" />
         <PackageReference Include="CK.Testing.Nunit" Version="18.0.1" />
         <PackageReference Include="CK.Testing.Engine.TypeScript" Version="4.0.2-0.configurator" />

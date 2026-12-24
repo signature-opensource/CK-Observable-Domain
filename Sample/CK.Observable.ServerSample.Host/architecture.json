@@ -10,14 +10,21 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.Cris.AmbientValues.AmbientValuesService",
-          "Method": "GetValues"
+          "Method": "GetValues",
+          "Assembly": "CK.Cris",
+          "Parameter": "CK.Cris.AmbientValues.IAmbientValuesCollectCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
         "Configurators": [],
         "Restorers": [],
         "PostHandlers": [
-          "CK.Cris.CrisCultureService.GetCultureAmbientValue"
+          {
+            "Type": "CK.Cris.CrisCultureService",
+            "Method": "GetCultureAmbientValue",
+            "Assembly": "CK.Cris",
+            "Parameter": "CK.Cris.AmbientValues.IAmbientValuesCollectCommand"
+          }
         ],
         "Route": "/.cris"
       },
@@ -29,7 +36,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.Observable.ServerSample.App.SampleDriver",
-          "Method": "HandleMultiEventCommandAsync"
+          "Method": "HandleMultiEventCommandAsync",
+          "Assembly": "CK.Observable.ServerSample.App",
+          "Parameter": "CK.Observable.ServerSample.App.IMultiEventCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -46,7 +55,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.Observable.ServerSample.App.SampleDriver",
-          "Method": "HandleSliderCommandAsync"
+          "Method": "HandleSliderCommandAsync",
+          "Assembly": "CK.Observable.ServerSample.App",
+          "Parameter": "CK.Observable.ServerSample.App.ISliderCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
@@ -64,7 +75,9 @@
         "AmbientValues": [],
         "Handler": {
           "Type": "CK.Observable.WebSocketWatcher.ObservableDomainWatcherManager",
-          "Method": "HandleStartOrRestartWatchAsync"
+          "Method": "HandleStartOrRestartWatchAsync",
+          "Assembly": "CK.Observable.WebSocketWatcher",
+          "Parameter": "CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand"
         },
         "IncomingValidators": [],
         "HandlingValidators": [],
