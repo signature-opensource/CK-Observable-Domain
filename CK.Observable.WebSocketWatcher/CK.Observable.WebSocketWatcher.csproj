@@ -11,9 +11,9 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="CK.TypeScript.Cris" Version="5.0.0-0.configurator.5" />
-        <PackageReference Include="CK.AspNet.WebSocketChannel" Version="25.0.2-0.configurator.1" />
-        <PackageReference Include="CK.TS.AspNet.WebSocketChannel" Version="4.0.2-0.configurator.1" />
+        <PackageReference Include="CK.TypeScript.Cris" Version="5.0.0-0.configurator.6" />
+        <PackageReference Include="CK.AspNet.WebSocketChannel" Version="25.0.2-0.configurator.2" />
+        <PackageReference Include="CK.TS.AspNet.WebSocketChannel" Version="4.0.2-0.configurator.2" />
     </ItemGroup>
 
 </Project>
