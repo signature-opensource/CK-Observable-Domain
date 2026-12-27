@@ -1,4 +1,6 @@
 using NUnit.Framework;
+using Shouldly;
+using System.IO;
 using System.Threading.Tasks;
 using CK.Testing;
 using CK.Setup;
@@ -36,6 +38,21 @@ public class TSTests
 
         await using var runner = TestHelper.CreateTypeScriptRunner( targetProjectPath );
         runner.Run();
+    }
+
+    // The package generates a command, its connection sends it: it brings the TypeScript of the Cris commands (no assembly
+    // that has the generator is registered here).
+    [Test]
+    public async Task the_SignalR_watcher_package_brings_the_Cris_commands_Async()
+    {
+        var targetProjectPath = TestHelper.CleanupFolder( TestHelper.GetTypeScriptGeneratedOnlyTargetProjectPath(), false );
+        var configuration = TestHelper.CreateDefaultEngineConfiguration();
+        configuration.FirstBinPath.Path = TestHelper.BinFolder;
+        configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath ).EnsureCrisFrontier();
+        configuration.FirstBinPath.Types.Add( typeof( CK.Observable.SignalRWatcher.ObservableSignalRPackage ), typeof( CK.TypeScript.TypeScriptClientFeature ) );
+        configuration.FirstBinPath.Assemblies.Add( "CK.TS.ObservableDomain" );
+        await configuration.RunSuccessfullyAsync();
+        File.Exists( targetProjectPath.Combine( "ck-gen/CK/Cris/CrisEndpoint.ts" ) ).ShouldBeTrue();
     }
 
     [Test]

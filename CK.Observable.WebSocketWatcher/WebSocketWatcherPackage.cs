@@ -1,5 +1,6 @@
 using CK.AspNet.WebSocketChannel;
 using CK.Core;
+using CK.Cris;
 using CK.ObservableDomain;
 using CK.TypeScript;
 
@@ -15,6 +16,7 @@ namespace CK.Observable.WebSocketWatcher;
 [TypeScriptPackage]
 [TypeScriptFile( "WebSocketObservableDomainConnection.ts", "WebSocketObservableDomainConnection" )]
 [RegisterTypeScriptType<IObservableDomainWatcherStartOrRestartCommand>]
+[AlsoRegisterType<TypeScriptCrisCommandGenerator>]
 [Requires<TSObservableDomainPackage, WebSocketChannelPackage>]
 public class WebSocketWatcherPackage : TypeScriptPackage
 {
