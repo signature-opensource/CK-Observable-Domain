@@ -76,28 +76,6 @@ Package: `CK.AppIdentity.PartyClient`
 
 ## The client 'ObservableDomainNgSample' of '$ServerSample'
 
-### Client feature `TypeScript`
-
-Package: `CK.TypeScript`
-
-Build time:
-
-| Key | Value |
-|---|---|
-| TargetProjectPath | *(none)* *(default)* |
-| DefaultTypeScriptVersion | *(none)* *(default)* |
-| IntegrationMode | *(none)* *(default)* |
-| InstallYarn | *(none)* *(default)* |
-| GitIgnoreCKGenFolder | *(none)* *(default)* |
-| AutoInstallJest | *(none)* *(default)* |
-| EnableTSProjectReferences | *(none)* *(default)* |
-| DefaultCulture | *(none)* *(default)* |
-| ActiveCultures | *(none)* *(default)* |
-| Barrels | *(none)* *(default)* |
-| LibraryVersions | *(none)* *(default)* |
-| IgnoreVersionsBound | *(none)* *(default)* |
-| GenerateDocumentation | *(none)* *(default)* |
-
 ### Client feature `NgApp`
 
 Package: `CK.TS.Angular`
@@ -122,6 +100,10 @@ Build time:
 | Key | Value |
 |---|---|
 | Frontier | `{"Types":["CK.Observable.ServerSample.App.ISliderCommand, CK.Observable.ServerSample.App","CK.Observable.ServerSample.App.IMultiEventCommand, CK.Observable.ServerSample.App","CK.Observable.WebSocketWatcher.IObservableDomainWatcherStartOrRestartCommand, CK.Observable.WebSocketWatcher"],"ExcludedTypes":[]}` |
+
+### Client feature `TypeScript`
+
+Required by `NgApp`.
 
 ## The Cris commands
 
