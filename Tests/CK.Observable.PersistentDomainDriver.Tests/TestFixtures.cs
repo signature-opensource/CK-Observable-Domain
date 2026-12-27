@@ -1,9 +1,11 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using CK.Core;
 using Microsoft.Extensions.Configuration;
+using NUnit.Framework;
 
 namespace CK.Observable.PersistentDomainDriverTests;
 
@@ -51,11 +53,47 @@ public sealed class OTestSingleton : ObservableObject, IObservableDomainSingleto
 
 public static class TestStore
 {
+    static readonly ConcurrentQueue<string> _created = new();
+
+    /// <summary>Creates a new folder. <see cref="TestStoreCleanup"/> deletes it at the end of the run.</summary>
     public static string NewDirectory()
     {
         var p = Path.Combine( Path.GetTempPath(), "CK.Observable.PersistentDomainDriver.Tests", Guid.NewGuid().ToString( "N" ) );
         Directory.CreateDirectory( p );
+        _created.Enqueue( p );
         return p;
+    }
+
+    /// <summary>
+    /// Deletes the folders that this run created. A folder that cannot be deleted is reported: it is not an error.
+    /// </summary>
+    internal static void DeleteCreatedDirectories()
+    {
+        while( _created.TryDequeue( out var p ) )
+        {
+            try
+            {
+                if( Directory.Exists( p ) ) Directory.Delete( p, recursive: true );
+            }
+            catch( Exception ex ) when( ex is IOException or UnauthorizedAccessException )
+            {
+                TestContext.Progress.WriteLine( $"Unable to delete the test folder '{p}': {ex.Message}" );
+            }
+        }
+    }
+}
+
+/// <summary>
+/// Deletes the test folders once all the tests of this namespace are done.
+/// When a test fails, the folders are kept: their files may be needed to understand the failure.
+/// </summary>
+[SetUpFixture]
+public sealed class TestStoreCleanup
+{
+    [OneTimeTearDown]
+    public void DeleteTestFolders()
+    {
+        if( TestContext.CurrentContext.Result.FailCount == 0 ) TestStore.DeleteCreatedDirectories();
     }
 }
 
